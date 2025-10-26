@@ -1,0 +1,159 @@
+/* ===== Page Layout ===== */
+.main {
+  display: flex;
+  min-height: 100vh;
+  background-color: #0a0f1c;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  padding-top: 100px;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+/* ===== Headings ===== */
+h2 {
+  font-size: 1.8rem;
+  color: #bde2ff;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.4rem;
+  color: #bde2ff;
+  font-weight: 500;
+}
+
+/* ===== Circular Chart ===== */
+.circleContainer {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111a2d;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(0, 208, 255, 0.2);
+  box-shadow: 0 0 25px rgba(0, 208, 255, 0.1);
+}
+
+.circularProgress {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    #005eff 0deg,
+    rgba(255, 255, 255, 0.1) 0deg
+  );
+  position: relative;
+  transition: background 1s ease;
+}
+
+.valueBox {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background-color: #0a0f1c;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.valueBox h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #005eff;
+}
+
+.valueBox p {
+  font-size: 1rem;
+  color: #9ecbff;
+  margin-top: 4px;
+}
+
+/* ===== Line Chart (Daily Progress) ===== */
+.chartContainer {
+  width: 100%;
+  max-width: 800px;
+  background: #111a2d;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 25px rgba(0, 208, 255, 0.1);
+  border: 1px solid rgba(0, 208, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.chartBox {
+  width: 100%;
+  height: 300px;
+  margin-top: 1rem;
+}
+
+.noData {
+  color: #888;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* ===== Footer / Note ===== */
+.note {
+  color: #9ecbff;
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-top: 2rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .content {
+    gap: 1.5rem;
+  }
+
+  .circleContainer,
+  .chartContainer {
+    padding: 1rem;
+    max-width: 95%;
+  }
+
+  .circularProgress {
+    width: 180px;
+    height: 180px;
+  }
+
+  .valueBox {
+    width: 140px;
+    height: 140px;
+  }
+
+  .valueBox h1 {
+    font-size: 2rem;
+  }
+}

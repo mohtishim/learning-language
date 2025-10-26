@@ -1,0 +1,139 @@
+/* 🌌 Background */
+.main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #000000, #0a0a23, #101038);
+  background-size: 400% 400%;
+  animation: bgShift 10s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ Dotted Background Overlay */
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  animation: moveDots 12s linear infinite;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* Animate dotted pattern */
+@keyframes moveDots {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+/* 🔵 Login Box */
+.loginBox {
+  background: rgba(15, 15, 35, 0.85);
+  padding: 45px 40px;
+  border-radius: 20px;
+  width: 360px;
+  box-shadow: 
+    0 0 25px rgba(30, 144, 255, 0.4),
+    0 0 70px rgba(0, 0, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.loginBox:hover {
+  transform: scale(1.03);
+  box-shadow: 
+    0 0 30px rgba(0, 140, 255, 0.7),
+    0 0 100px rgba(0, 100, 255, 0.4);
+}
+
+/* Title */
+h2 {
+  color: #e0e0ff;
+  margin-bottom: 25px;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(0, 120, 255, 0.5);
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Inputs */
+.input {
+  width: 90%;
+  padding: 12px 14px;
+  margin: 12px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #e0e0ff;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.input:focus {
+  border-color: #1e90ff;
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(30, 144, 255, 0.5);
+}
+
+.input::placeholder {
+  color: #aaa;
+}
+
+/* Button */
+.button {
+  width: 90%;
+  padding: 12px;
+  background: linear-gradient(90deg, #007bff, #005eff);
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background: linear-gradient(90deg, #3399ff, #007bff);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 140, 255, 0.6);
+}
+
+/* Note */
+.note {
+  font-size: 12px;
+  color: #bbb;
+  margin-top: 15px;
+}
+
+.note a {
+  color: #1e90ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.note a:hover {
+  color: #66b2ff;
+  text-decoration: underline;
+}
+
+/* Background Gradient Animation */
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

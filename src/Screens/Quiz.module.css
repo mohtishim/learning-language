@@ -1,0 +1,142 @@
+.main {
+  display: flex;
+  min-height: 100vh;
+  background: #050816;
+  color: white;
+  font-family: "Poppins", sans-serif;
+}
+
+.quizContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card {
+  background: rgba(15, 20, 40, 0.9);
+  border: 1px solid rgba(0, 110, 255, 0.3);
+  box-shadow: 0 4px 40px rgba(0, 110, 255, 0.25);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.question {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #cde4ff;
+  text-shadow: 0 0 8px rgba(0, 140, 255, 0.4);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  background: linear-gradient(90deg, #0044ff, #009dff);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.option:hover {
+  background: linear-gradient(90deg, #009dff, #00ccff);
+  transform: translateY(-2px);
+}
+
+/* States */
+.correct {
+  background: #28a745 !important;
+}
+.wrong {
+  background: #dc3545 !important;
+}
+.inactive {
+  background: #1e2a44 !important;
+  opacity: 0.6;
+}
+
+.nextBtn {
+  margin-top: 1.5rem;
+  background: #007bff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nextBtn:hover {
+  background: #009dff;
+}
+
+.result h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.result p {
+  margin: 0.4rem 0;
+}
+
+.restartBtn {
+  margin-top: 1rem;
+  background: #007bff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  border: none;
+  transition: 0.3s;
+}
+
+.restartBtn:hover {
+  background: #00aaff;
+}
+
+/* Feedback */
+.loading,
+.error {
+  /* color: blue; */
+  text-align: center;
+  margin-top: 50px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+    padding: 1.5rem;
+  }
+  .question {
+    font-size: 1.2rem;
+  }
+}
