@@ -20,7 +20,8 @@ const Track = () => {
 
   useEffect(() => {
     const fetchHistory = async () => {
-      const UID = JSON.parse(localStorage.getItem("user"));
+      // ✅ plain string read (no JSON.parse)
+      const UID = localStorage.getItem("user");
       if (!UID) return;
 
       const ref = doc(db, "quizResults", UID);
@@ -30,7 +31,7 @@ const Track = () => {
         const data = snap.data();
         const history = data.history || [];
 
-        // Average %
+        // ✅ Calculate average
         const totalPerc = history.reduce(
           (sum, el) => sum + parseFloat(el.percentage),
           0
@@ -38,7 +39,7 @@ const Track = () => {
         const avg = history.length ? (totalPerc / history.length).toFixed(1) : 0;
         setAvgPercentage(avg);
 
-        // Sort by date and prepare last 30 days
+        // ✅ Sort & prepare last 30 days
         const sorted = [...history]
           .map((h) => ({
             date: new Date(h.date),
@@ -47,7 +48,7 @@ const Track = () => {
           .sort((a, b) => a.date - b.date)
           .slice(-30);
 
-        // Format for chart
+        // ✅ Format for chart
         const formatted = sorted.map((item) => ({
           date: item.date.toLocaleDateString("en-US", {
             month: "short",
@@ -59,6 +60,7 @@ const Track = () => {
         setDailyData(formatted);
       }
     };
+
     fetchHistory();
   }, []);
 

@@ -4,12 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../Config/config";
 import { signInWithEmailAndPassword } from "firebase/auth";
 
-const Login = () => {
-  const [loginData, setLoginData] = useState({
-    email: "",
-    password: "",
-  });
-
+const Login = ({ setUser }) => {
+  const [loginData, setLoginData] = useState({ email: "", password: "" });
   const navigate = useNavigate();
 
   const submitHandler = async (e) => {
@@ -17,25 +13,28 @@ const Login = () => {
     console.log("Login Form Submitted ✅");
 
     try {
+      // 🔹 Firebase login
       const userCredential = await signInWithEmailAndPassword(
         auth,
-        loginData.email,
-        loginData.password
+        loginData.email.trim(),
+        loginData.password.trim()
       );
 
-      const user = userCredential.user;
-      console.log("Logged In UID:", user.uid);
+      const uid = userCredential.user.uid;
+      console.log("✅ Logged In UID:", uid);
 
-      // ✅ Save UID to localStorage
-      localStorage.setItem("user", JSON.stringify(user.uid));
+      // 🔹 Save user to localStorage
+      localStorage.setItem("user", uid);
 
-      alert("✅ Login Successful!");
-      navigate("/dashboard");
+      // 🔹 Update app-level user state
+      setUser(uid);
+
+      // 🔹 Go to dashboard (replace = removes /login from history)
+      navigate("/dashboard", { replace: true });
 
     } catch (error) {
-      console.error("Login Error:", error.message);
+      console.error("❌ Login Error:", error);
 
-      // 🟥 Friendly error alerts
       switch (error.code) {
         case "auth/invalid-email":
           alert("❌ Invalid email format.");

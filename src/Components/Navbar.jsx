@@ -8,7 +8,11 @@ const Navbar = () => {
 
   const logout = () => {
     localStorage.removeItem("user");
-    navigate("/login");
+    setMenuOpen(false);
+
+    // ✅ Trigger state update in App.js (no refresh)
+    window.dispatchEvent(new Event("storage"));
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -16,10 +20,7 @@ const Navbar = () => {
       <h1 className={styles.logo}>Learning Language</h1>
 
       {/* Hamburger Icon */}
-      <div
-        className={styles.menuToggle}
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
+      <div className={styles.menuToggle} onClick={() => setMenuOpen(!menuOpen)}>
         <div
           className={styles.bar}
           style={{
@@ -41,11 +42,7 @@ const Navbar = () => {
       </div>
 
       {/* Buttons */}
-      <div
-        className={`${styles.headerButtons} ${
-          menuOpen ? styles.open : ""
-        }`}
-      >
+      <div className={`${styles.headerButtons} ${menuOpen ? styles.open : ""}`}>
         <button
           onClick={() => {
             navigate("/dashboard");

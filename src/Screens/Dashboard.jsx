@@ -26,7 +26,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     const fetchHistory = async () => {
-      const UID = JSON.parse(localStorage.getItem("user"));
+      const UID = localStorage.getItem("user");
       if (!UID) return;
 
       // Get Quiz Data
@@ -44,7 +44,9 @@ const Dashboard = () => {
           (sum, el) => sum + parseFloat(el.percentage),
           0
         );
-        const avg = history.length ? (totalPerc / history.length).toFixed(1) : 0;
+        const avg = history.length
+          ? (totalPerc / history.length).toFixed(1)
+          : 0;
         setAvgPercentage(avg);
 
         // ✅ Calculate Total Attempted and Correct Words
@@ -93,8 +95,8 @@ const Dashboard = () => {
         <div className={styles.header}>
           <h1>Welcome Back 👋</h1>
           <p>
-            Continue learning and improving your vocabulary. Your dashboard shows
-            your progress at a glance.
+            Continue learning and improving your vocabulary. Your dashboard
+            shows your progress at a glance.
           </p>
         </div>
 
@@ -189,7 +191,10 @@ const Dashboard = () => {
                     stroke="rgba(255,255,255,0.1)"
                   />
                   <XAxis dataKey="date" tick={{ fill: "#ccc", fontSize: 12 }} />
-                  <YAxis domain={[0, 100]} tick={{ fill: "#ccc", fontSize: 12 }} />
+                  <YAxis
+                    domain={[0, 100]}
+                    tick={{ fill: "#ccc", fontSize: 12 }}
+                  />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: "#111a2d",

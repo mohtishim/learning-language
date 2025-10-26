@@ -10,7 +10,9 @@ import { Spinner } from "flowbite-react";
 
 const Quiz = () => {
   const dispatch = useDispatch();
-  const { words, isLoading, isError } = useSelector((state) => state.vocabReducer);
+  const { words, isLoading, isError } = useSelector(
+    (state) => state.vocabReducer
+  );
 
   const [questions, setQuestions] = useState([]);
   const [current, setCurrent] = useState(0);
@@ -35,7 +37,9 @@ const Quiz = () => {
           .slice(0, 3)
           .map((w) => w.meaning);
 
-        const options = [...wrongs, wordObj.meaning].sort(() => 0.5 - Math.random());
+        const options = [...wrongs, wordObj.meaning].sort(
+          () => 0.5 - Math.random()
+        );
         return { word: wordObj.word, correct: wordObj.meaning, options };
       });
       setQuestions(newQuestions);
@@ -50,7 +54,9 @@ const Quiz = () => {
         const prevData = userSnap.data();
         await setDoc(userRef, {
           ...prevData,
-          history: prevData.history ? [...prevData.history, resultData] : [resultData],
+          history: prevData.history
+            ? [...prevData.history, resultData]
+            : [resultData],
           totalPlayed: (prevData.totalPlayed || 0) + 1,
           totalScore: (prevData.totalScore || 0) + resultData.score,
         });
@@ -80,7 +86,7 @@ const Quiz = () => {
       setSelected(null);
     } else {
       setFinished(true);
-      const UID = JSON.parse(localStorage.getItem("user"));
+      const UID = localStorage.getItem("user");
       const resultData = {
         date: new Date().toISOString(),
         score,
@@ -97,7 +103,12 @@ const Quiz = () => {
     setSelected(null);
     setFinished(false);
   };
-  if (isLoading) return <h2 className={styles.loading}><Spinner aria-label="Extra large spinner example" size="xl" /></h2>;
+  if (isLoading)
+    return (
+      <h2 className={styles.loading}>
+        <Spinner aria-label="Extra large spinner example" size="xl" />
+      </h2>
+    );
   if (isError) return <h2 className={styles.error}>Error loading words.</h2>;
 
   return (
@@ -143,8 +154,12 @@ const Quiz = () => {
           ) : (
             <div className={styles.result}>
               <h2>Quiz Finished 🎉</h2>
-              <p>Score: {score}/{questions.length}</p>
-              <p>Percentage: {((score / questions.length) * 100).toFixed(1)}%</p>
+              <p>
+                Score: {score}/{questions.length}
+              </p>
+              <p>
+                Percentage: {((score / questions.length) * 100).toFixed(1)}%
+              </p>
               <button onClick={handleRestart} className={styles.restartBtn}>
                 Restart Quiz
               </button>
